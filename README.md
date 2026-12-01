@@ -25,6 +25,8 @@ Output:
 
 #Bunga efektif sederhana = Biaya dikalikan jumlah periode dalam setahun, tanpa bunga berbunga
 
+#Biaya riil = selisih antara uang yang bener bener dterima dan total uang yang harus dikembalikan
+
 #Bunga efektif majemuk = Dihitung seolah pinjaman diulang terus dan bunga periode sebelumnya ikut dibungakan.
 ```
 Pokok pinjaman        : Rp3.000.000
