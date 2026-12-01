@@ -9,6 +9,7 @@ PROJEK DDP1
 contoh ; 
 ### Menu 1: Pinjaman sekali bayar
 Input:
+
 #tenor = jangka waktu pelunasan
 ``` 
 Pilih menu: 1
@@ -21,7 +22,9 @@ Denda per hari keterlambatan (%) [0.5]: 0.5
 
 ```
 Output:
+
 #Bunga efektif sederhana = Biaya dikalikan jumlah periode dalam setahun, tanpa bunga berbunga
+
 #Bunga efektif majemuk = Dihitung seolah pinjaman diulang terus dan bunga periode sebelumnya ikut dibungakan.
 ```
 Pokok pinjaman        : Rp3.000.000
