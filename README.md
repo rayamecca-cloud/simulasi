@@ -14,11 +14,11 @@ Input:
 ``` 
 Pilih menu: 1
 Pokok pinjaman (Rp) [2000000]: 3000000
-Tenor (hari) [14]: 14
-Bunga per hari (%) [0.4]: 0.4
-Biaya admin/platform (% dari pokok) [10]: 10
-Terlambat berapa hari? (0 jika tepat waktu) [0]: 7
-Denda per hari keterlambatan (%) [0.5]: 0.5
+Tenor (hari) : 14
+Bunga per hari (%) : 0.4
+Biaya admin/platform (% dari pokok) : 10
+Terlambat berapa hari? (0 jika tepat waktu): 7
+Denda per hari keterlambatan (%) : 0.5
 
 ```
 Output:
