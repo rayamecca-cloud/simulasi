@@ -2,6 +2,11 @@ from utils import format_rp, hitung_irr_bulanan, input_float, input_int
 
 
 def hitung_profil_pinjaman(nama, pokok, tenor, bunga_persen, admin_persen):
+    if pokok <= 0 or tenor <= 0:
+        raise ValueError("Pokok pinjaman dan tenor harus lebih dari 0.")
+    if admin_persen < 0 or admin_persen >= 100 or bunga_persen < 0:
+        raise ValueError("Persentase bunga atau admin tidak valid.")
+
     biaya_admin = pokok * (admin_persen / 100)
     dana_diterima = pokok - biaya_admin
     cicilan_bulanan = (pokok / tenor) + (pokok * (bunga_persen / 100))
@@ -18,6 +23,21 @@ def hitung_profil_pinjaman(nama, pokok, tenor, bunga_persen, admin_persen):
         "biaya_riil": biaya_riil,
         "irr_tahunan": irr_tahunan,
     }
+
+
+def bandingkan_pinjaman(pokok, tenor, daftar_skema):
+    hasil = [
+        hitung_profil_pinjaman(nama, pokok, tenor, bunga, admin)
+        for nama, bunga, admin in daftar_skema
+    ]
+    termurah = min(hasil, key=lambda x: x["biaya_riil"])
+    termahal = max(hasil, key=lambda x: x["biaya_riil"])
+    selisih = termahal["biaya_riil"] - termurah["biaya_riil"]
+    rekomendasi = (
+        f"Rekomendasi: {termurah['nama']} paling hemat dengan selisih biaya riil "
+        f"{format_rp(selisih)} dibanding {termahal['nama']}."
+    )
+    return hasil, rekomendasi
 
 
 def jalankan_menu_3():
@@ -40,10 +60,11 @@ def jalankan_menu_3():
             admin = input_float(f"  Biaya admin {label} (%): ", min_val=0)
             skema.append((label, bunga, admin))
 
-    hasil = [
-        hitung_profil_pinjaman(nama, pokok, tenor, bunga, admin)
-        for nama, bunga, admin in skema
-    ]
+    try:
+        hasil, rekomendasi = bandingkan_pinjaman(pokok, tenor, skema)
+    except ValueError as err:
+        print(f"Error: {err}")
+        return
 
     print(f"\n=== PERBANDINGAN PINJAMAN ({format_rp(pokok)} | {tenor} BULAN) ===")
     header = f"{'Jenis':<20} | {'Dana Diterima':<14} | {'Cicilan/Bln':<13} | {'Total Bayar':<14} | {'Biaya Riil':<13} | {'IRR/Thn':<9}"
@@ -58,11 +79,4 @@ def jalankan_menu_3():
             f"{format_rp(item['biaya_riil']):<13} | "
             f"{item['irr_tahunan']:>7.1f}%"
         )
-
-    termurah = min(hasil, key=lambda x: x["biaya_riil"])
-    termahal = max(hasil, key=lambda x: x["biaya_riil"])
-    selisih = termahal["biaya_riil"] - termurah["biaya_riil"]
-    print(
-        f"\nRekomendasi: {termurah['nama']} paling hemat dengan selisih biaya riil "
-        f"{format_rp(selisih)} dibanding {termahal['nama']}."
-    )
+    print(f"\n{rekomendasi}")

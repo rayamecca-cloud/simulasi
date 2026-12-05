@@ -1,9 +1,11 @@
-from menu1_sekali_bayar import jalankan_menu_1
-from menu2_cicilan import jalankan_menu_2
-from menu3_perbandingan import jalankan_menu_3
+import sys
 
 
-def main():
+def run_cli():
+    from menu1_sekali_bayar import jalankan_menu_1
+    from menu2_cicilan import jalankan_menu_2
+    from menu3_perbandingan import jalankan_menu_3
+
     while True:
         print("\n=== SIMULASI PINJAMAN (DDP1) ===")
         print("1. Pinjaman sekali bayar")
@@ -23,6 +25,20 @@ def main():
             break
         else:
             print("Pilihan tidak valid.")
+
+
+def main():
+    if "--cli" in sys.argv:
+        run_cli()
+        return
+
+    try:
+        from gui import SimulasiPinjamanApp
+        app = SimulasiPinjamanApp()
+        app.mainloop()
+    except ImportError:
+        print("Modul tkinter tidak ditemukan. Menjalankan mode CLI...")
+        run_cli()
 
 
 if __name__ == "__main__":
